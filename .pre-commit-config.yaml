@@ -35,7 +35,7 @@ repos:
         args: [--markdown-linebreak-ext=md]
         exclude: (\.svg$)
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: cbcdc463be5464e25e3e955a511599a67b9b987f  # frozen: v0.50.0
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # frozen: v0.50.1
     hooks:
       - id: markdownlint
         name: run markdownlint
@@ -59,7 +59,7 @@ repos:
         types: [yaml]
         files: \.ya?ml$
   - repo: https://github.com/crate-ci/typos
-    rev: 276087d9a4f06398b3e04825487805e2d7375888  # frozen: v1.52.2
+    rev: b859c0df7f391deba73030f79b957e62b4d81dc6  # frozen: varcon-core-v5.0.7
     hooks:
       - id: typos
         name: run typos
@@ -79,7 +79,7 @@ repos:
         name: run check-github-workflows
         description: pre-commit hooks for jsonschema validation with support for GitHub Workflows
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: 06a39750ec31860bb44f2acf67182c40016cd1e7  # frozen: v1.32.0
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
       - id: zizmor
         name: run zizmor
