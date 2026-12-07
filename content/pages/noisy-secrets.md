@@ -3,8 +3,6 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 Draft Specification, 2026-05-06.
 
-Not intended for review outside of the Apache Software Foundation.
-
 ## 1. Abstract
 
 Noisy Secrets are bearer credentials which are designed to be easy to detect when leaked. They contain checksums for validation, and may optionally contain a namespace to provide a hint to identify the issuing party for leak reports.
