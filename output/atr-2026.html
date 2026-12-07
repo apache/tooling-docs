@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASF Tooling Initiative in 2026 - ASF Tooling Website</title>
+    <title>ASF Tooling Initiative in 2026 - ASF Tooling Initiative</title>
 <link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/fontawesome.all.min.css" rel="stylesheet">
@@ -158,11 +158,11 @@
           <h1>
             ASF Tooling Initiative in 2026
           </h1>
-          <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permalink">&para;</a></h2>
+          <h2>Summary</h2>
 <p>Apache Trusted Releases (ATR) came out of beta on December 1. That's the end of a busy year: the release catalog went live in June. ATR beta opened in August. A release can now go through ATR from start to finish - upload, checks, vote, publishing and announcement.</p>
 <p>Adoption picked up quickly toward the end of the year. 28 Apache projects have now published releases through ATR, 15 of them for the first time in November. That month ATR handled 14% of all ASF releases, up from less than 4% at the start of the year.</p>
 <p>Security was a part of everything we did. ATR was hardened against all levels of OWASP's ASVS. We added supply-chain controls for GitHub workflows and trusted publishing. Agent-driven audits that found ATR's issues have since been run against nearly 30 other ASF codebases. Tooling also built the foundation's first AI infrastructure, a gateway to self-hosted models and an agent workbench, and that work moved to the new Responsible AI Initiative in November.</p>
-<h2 id="the-year-at-a-glance">The year at a glance<a class="headerlink" href="#the-year-at-a-glance" title="Permalink">&para;</a></h2>
+<h2>The year at a glance</h2>
 <table class="table">
 <thead>
 <tr>
@@ -195,7 +195,7 @@
 <td>December</td>
 <td><a href="https://releases.apache.org/">ATR is in production</a></td>
 </tr></tbody></table>
-<h2 id="adoption">Adoption<a class="headerlink" href="#adoption" title="Permalink">&para;</a></h2>
+<h2>Adoption</h2>
 <p>Most of the year was spent with a handful of projects, Maven above all, using ATR for real releases and telling us what didn't work. That kept volumes fairly low until the fall, and then November happened: 28 releases from 20 projects, against a previous monthly high of 17 releases from 3.</p>
 <pre><code class="language-mermaid">xychart-beta
   title "Releases published through ATR, 2026"
@@ -313,28 +313,28 @@ xychart-beta
 </ul>
 <p>Most of that growth came in the last couple of months, and with 34 projects already on board there's plenty more to come in 2027.</p>
 <p>The live figures are on the <a href="https://release-catalog.apache.org/metrics/index.html">Release Metrics</a> page in the catalog, which is refreshed weekly.</p>
-<h2 id="making-releases-easier-and-safer">Making releases easier and safer<a class="headerlink" href="#making-releases-easier-and-safer" title="Permalink">&para;</a></h2>
+<h2>Making releases easier and safer</h2>
 <p>The aim for release managers was to make the right thing the easy thing, and to have ATR catch problems before a vote rather than after it.</p>
 <p><strong>Release candidates can come from wherever a project builds them.</strong> GitHub Actions can upload straight to ATR using short-lived credentials, so no project has to store an ATR secret in its repository. Whatever the route, uploads are quarantined and safely extracted before anything else touches them, and every revision of a release candidate is immutable once made.</p>
 <p><strong>Problems turn up before the vote, not after it.</strong> Checks run on every revision. Serious problems now block a vote instead of only warning about it, release candidates are compared against the tagged source on GitHub, and license checks follow each project's own policy and can be reproduced. ATR has recorded over half a million check results this year. 62 published releases hit a blocking problem at some point on the way, mostly source layout, missing or mismatched checksums and signatures, and every one of them was fixed before it was published.</p>
 <p><strong>Release managers no longer have to count votes by hand.</strong> Votes can be cast and counted inside ATR, with full support for podlings (PPMC and IPMC votes), embargoed security releases, and a release manager role for committers who aren't on the PMC.</p>
 <p><strong>There's much less to do once a vote passes.</strong> Publishing to SVN dist can happen automatically as soon as the vote closes. ATR publishes the project's KEYS file, and holds the announcement email until every download server has the release, so users following the link don't hit a missing file. Announcements can also be queued to send once everything is ready.</p>
 <p><strong>ATR keeps track of where a release ends up.</strong> Third-party distributions such as Maven Central, PyPI, npm and Docker Hub can be imported or are detected automatically, and around 80 have been recorded against ATR releases so far. Superseded releases can be archived automatically once a new one is out.</p>
-<h2 id="the-release-catalog">The release catalog<a class="headerlink" href="#the-release-catalog" title="Permalink">&para;</a></h2>
+<h2>The release catalog</h2>
 <p>Before this year there wasn't a single, reliable list of everything the ASF has released. The catalog now holds about 25,000 releases across 1,500 products and 368 projects, built from what is actually on the dist and archive servers. It's published as a public site with stable Package URLs for each release, and kept current by watching SVN for releases made outside ATR. projects.apache.org now takes its release data from it.</p>
 <p>We built the catalog on open standards from ECMA TC54 rather than inventing an ASF-only format, so the tools people already use for supply-chain work can read it.</p>
 <p><strong>Package URLs.</strong> Every release in the catalog has a Package URL (PURL), <code>pkg:software-id/apache.org/&lt;project&gt;@&lt;version&gt;</code>, in a form we agreed with the Package URL task group. These aren't just identifiers: <code>https://apache.org/&lt;project&gt;@&lt;version&gt;</code> takes you to that release in the catalog. Where a release was also published to a package ecosystem, the catalog lists that package's PURL too, such as <code>pkg:maven/org.apache.dubbo/dubbo@3.3.7</code>, so a Maven, PyPI or npm package can be traced back to the ASF release it came from.</p>
 <p><strong>Common Lifecycle Enumeration.</strong> Each project and release publishes a CLE document (ECMA-428) recording when it was released and when it was archived or withdrawn, over 43,000 events in all. That means a tool can tell whether a version is still current without scraping download pages.</p>
 <p><strong>CycloneDX.</strong> ATR recognizes CycloneDX SBOMs (ECMA-424) shipped with a release, pairs each one with its artifact, and links it from the catalog. Before a vote, each SBOM is validated against the CycloneDX specification and checked for the NTIA minimum elements, licenses, outdated components and dependencies with a high maintenance risk (bernies), and the release manager gets a report they can act on. Not many projects ship SBOMs yet, but the ones that do now have them checked before every vote.</p>
-<h2 id="project-configuration">Project configuration<a class="headerlink" href="#project-configuration" title="Permalink">&para;</a></h2>
+<h2>Project configuration</h2>
 <p><strong>Projects can keep their release settings alongside the rest of their configuration.</strong> Project metadata and release settings can now be managed from <code>.asf.yaml</code>, and projects with several source repositories or release lines can configure each one separately. Some decisions, such as changes to configuration and archiving a project, go through CAP, which makes sure the PMC agrees and keeps an electronic record of the decision.</p>
-<h2 id="security">Security<a class="headerlink" href="#security" title="Permalink">&para;</a></h2>
+<h2>Security</h2>
 <p><strong>Hardening ATR.</strong> ATR's own ASVS audit gave us a long list of findings, and we worked through a large share of them: rate limiting, token and session handling (including invalidating personal access tokens and SSH keys), audit logging and input validation, explicit authentication levels on every API endpoint, Trusted Publisher OIDC token validation, and PGP subkey, expiry and revocation handling.</p>
 <p><strong>ASVS audits for the whole foundation.</strong> The audits that found ATR's issues are run by an agent pipeline that checks code against OWASP ASVS, filters findings against each project's own security model, rates severity on the ASF Security Team's scale, removes duplicates by root cause and cross-references existing issues and PRs. It has been run against nearly 30 ASF codebases, including Airflow, Superset, Camel, Spark, Hadoop and Arrow, and the reports went to each PMC with a notice and FAQ.</p>
 <p><strong>Scanning at foundation scale.</strong> In August, working with ASF Security as part of the Responsible AI Initiative, we ran full security scans across 230 repositories from 75 projects in three days, using Anthropic's Project Glasswing. The findings are going back to the projects through the foundation's usual disclosure process. There's more on how that worked in <a href="https://news.apache.org/foundation/entry/security-scanning-at-foundation-scale">Security scanning at Foundation scale</a>.</p>
 <p><strong>Supply chain.</strong> GitHub workflow jobs can require MFA approval before they run, trusted publishing only works from protected branches, and ATR tokens use Noisy Secrets, a format that makes a leaked token easy to spot. We've also analyzed projects' GitHub Actions workflows, their trusted publishing setups, and the bus factor of their CI maintainers.</p>
 <p><strong>The platform itself.</strong> ATR keeps tamper-evident audit logs signed with post-quantum signatures, uses a modern OpenPGP library with a log of every key change, and runs sandboxed, in non-root containers, with resource limits on its workers and cooldowns on dependency updates.</p>
-<h2 id="ai-tooling">AI tooling<a class="headerlink" href="#ai-tooling" title="Permalink">&para;</a></h2>
+<h2>AI tooling</h2>
 <p>This work started in Tooling and moved to the Responsible AI Initiative in November.</p>
 <ul>
 <li><strong>LLM gateway (LLMAO)</strong> - a single way into models for ASF projects, serving self-hosted open models on rented GPUs, with per-project allowances, an access request and approval queue, and usage reporting. Built with Greg Stein</li>
@@ -343,14 +343,14 @@ xychart-beta
 </ul>
 <p>The ASVS pipeline above runs on a mix of frontier models and self-hosted open models served through the gateway.</p>
 <p>There's more on the Responsible AI side of this work in <a href="https://news.apache.org/foundation/entry/what-the-asf-responsible-ai-initiative-has-built-so-far">What the ASF Responsible AI Initiative has built so far</a>.</p>
-<h2 id="documentation-and-onboarding">Documentation and onboarding<a class="headerlink" href="#documentation-and-onboarding" title="Permalink">&para;</a></h2>
+<h2>Documentation and onboarding</h2>
 <p>We wrote a guide for PMCs moving to ATR, documentation for trusted publishing, and reworked the user documentation. In October we ran ATR sessions at Community over Code in Glasgow (a talk, a workshop and a hackathon), alongside sessions on Responsible AI.</p>
-<h2 id="running-the-service">Running the service<a class="headerlink" href="#running-the-service" title="Permalink">&para;</a></h2>
+<h2>Running the service</h2>
 <p>Some of this year's work won't be visible to most release managers, but it's what lets us run ATR for the whole foundation.</p>
 <p><strong>Quotas.</strong> As more projects move over, one large release shouldn't be able to fill the disk for everyone else. ATR now has storage limits per file, per release and per project. They're set well above what a normal release needs, so most projects should never notice them.</p>
 <p><strong>Metrics.</strong> ATR works out its own adoption and release figures each week, so we can see how it's being used and report on it to the board and our funders. They're published on the catalog's <a href="https://release-catalog.apache.org/metrics/index.html">Release Metrics</a> page, and they're where the figures in this post came from.</p>
 <p><strong>Admin dashboards.</strong> The Tooling team now has dashboards for those looking after the service: users and permissions, system health and background tasks, corrections to the catalog, and the database itself. A lot of the support we give PMCs, such as fixing a project's catalog entry or seeing why a task failed, now takes a few clicks instead of a trip to the server.</p>
-<h2 id="looking-ahead-to-2027">Looking ahead to 2027<a class="headerlink" href="#looking-ahead-to-2027" title="Permalink">&para;</a></h2>
+<h2>Looking ahead to 2027</h2>
 <p>In addition to widespread and increasing use of ATR we plan to ficus on several areas of improvement:</p>
 <ul>
 <li><strong>Dependency analysis.</strong> We believe that by marshaling new LLM based agent skills and dependency tree identification and analysis we can help PMCs manage and report their dependency risk while reporting that to the ecosystem.</li>
@@ -358,7 +358,7 @@ xychart-beta
 <li><strong>Clear communication with PMCs.</strong> We need to do curated and documented outreach to all PMCs to guide all into making use of ATR.</li>
 <li><strong>Updated staging repository.</strong> Migrate <code>repository.apache.org</code> functionality to ATR.</li>
 </ul>
-<h2 id="thank-you">Thank you<a class="headerlink" href="#thank-you" title="Permalink">&para;</a></h2>
+<h2>Thank you</h2>
 <p>The ASF Tooling Initiative&rsquo;s efforts were made possible by the generous backing of Alpha-Omega, who seeded the program, along with additional financial support by Apple, and access to Project Glasswing by Anthropic. We are grateful for your sponsorship.</p>
 <p>Thanks to ASF Infrastructure and ASF Security, who we worked alongside all year.</p>
 <p>Most of all, thanks to every PMC and release manager who used ATR this year and told us what was missing. Maven have been releasing through ATR since the alpha, across 26 of their projects, and their feedback shaped a lot of what's here. Cordova, AsyncBand, Logging and Fineract kept coming back. If your project hasn't moved yet, the <a href="https://releases.apache.org/docs/moving-to-atr">guide to moving to ATR</a> is the place to start, and we're always happy to help on <a href="mailto:dev@tooling.apache.org">dev@tooling.apache.org</a>.</p>
