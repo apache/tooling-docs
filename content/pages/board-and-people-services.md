@@ -25,28 +25,66 @@ Each piece of data has one owner. Another service reads it from the owner, over 
 does not keep a copy that it writes. Infra keeps accounts, credentials, LDAP itself, id.apache.org, the mail
 server and pubsub.apache.org.
 
-## How they talk
+## The whole system
 
 ```mermaid
-flowchart LR
-  bat["BAT core"]
-  roster["Roster"]
-  dir["Directory"]
-  sec["Secretary records"]
-  ldap[("LDAP")]
-  svn[("svn")]
+flowchart TB
+  people(["The board, officers, members, PMCs, committers"])
+
+  subgraph tooling ["Tooling services"]
+    bat["BAT core<br/>agendas, minutes,<br/>the board records feed"]
+    roster["Roster<br/>the roster record,<br/>committee-info"]
+    dir["Directory<br/>LDAP groups, the audit log,<br/>the public LDAP files"]
+    sec["Secretary records<br/>the ICLA form;<br/>later iclas.txt and the records"]
+  end
+
+  subgraph infra ["Infra"]
+    oauth["oauth.apache.org"]
+    svn[("svn")]
+    ldap[("LDAP")]
+    pubsub["pubsub.apache.org"]
+    mail["mail relay"]
+  end
+
+  subgraph others ["Other ASF systems"]
+    reporter["reporter.apache.org"]
+    www["www.apache.org"]
+    readers["people.apache.org,<br/>home.apache.org"]
+    atr["ATR"]
+    whimsy["Whimsy,<br/>until it is retired"]
+  end
+
+  people -- "sign in" --> oauth
+  people --> bat & roster & dir & sec
 
   bat -- "board records feed" --> roster
   roster -- "change log" --> dir
-  dir -- "writes groups" --> ldap
   sec -- "public names" --> dir
-  bat -- "asks: bodies, people" --> roster
-  bat -- "asks: accounts, groups" --> dir
-  roster -- "asks: accounts" --> dir
-  sec -- "asks: projects" --> roster
+  bat -- "bodies, people" --> roster
+  bat -- "accounts, groups" --> dir
+  sec -- "projects" --> roster
+
   bat -- "agendas, minutes" --> svn
   roster -- "committee-info" --> svn
+  sec -- "reads iclas.txt" --> svn
+  dir -- "groups" --> ldap
+  svn -- "the website" --> www
+  pubsub -- "notices" --> bat & roster & dir
+  bat & roster & sec --> mail
+  reporter -- "/integration" --> bat
+  dir -- "compares its public files" --> whimsy
+
+  bat & roster -. "publish notices" .-> pubsub
+  readers -. "public LDAP files" .-> dir
+  atr -. "PMC changes" .-> roster
+  whimsy -. "writes the same files and groups" .- svn & ldap
 ```
+
+A solid line is built. A dashed line is planned, or lasts only until the migration is done: BAT and the roster
+publish no notices until they are given the publish url, readers take the public LDAP files from Whimsy until the
+directory's copies replace them, and ATR does not read the roster's changes yet.
+
+## How they talk
 
 - **Events.** A service that produces a log publishes a short notice on a topic of pubsub.apache.org: BAT core on
   `board-records`, the roster on `roster`. A notice only says that the log moved. The reader then asks the
