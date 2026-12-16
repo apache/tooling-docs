@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events between the services - ASF Tooling Website</title>
+    <title>Events between the services - ASF Tooling Initiative</title>
 <link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/fontawesome.all.min.css" rel="stylesheet">
@@ -160,9 +160,9 @@
           <h1>
             Events between the services
           </h1>
-          <h1 id="events-between-the-services">Events between the services<a class="headerlink" href="#events-between-the-services" title="Permalink">&para;</a></h1>
+          <h1>Events between the services</h1>
 <p>How the <a href="/board-and-people-services.html">board and people services</a> tell each other that something changed.</p>
-<h2 id="a-notice-then-a-replay">A notice, then a replay<a class="headerlink" href="#a-notice-then-a-replay" title="Permalink">&para;</a></h2>
+<h2>A notice, then a replay</h2>
 <p>A service that produces something others act on keeps it as a log, and publishes a short notice on a topic of
 <a href="https://pubsub.apache.org/">pubsub.apache.org</a> each time the log moves. The notice does not carry the change. A
 reader that hears it asks the producer's replay route for every entry after its own cursor, and keeps the cursor
@@ -175,7 +175,7 @@ in its own database.</p>
 <p><code>board-records</code> and <code>roster</code> are secure topics on pubsub.apache.org, and Infra gave the producer's account the right
 to publish to them (INFRA-28653). Where a service has no publish url in its configuration, it publishes nothing,
 and the readers that run in its own process are woken in process instead. That is how BAT runs today.</p>
-<h2 id="the-logs">The logs<a class="headerlink" href="#the-logs" title="Permalink">&para;</a></h2>
+<h2>The logs</h2>
 <table class="table">
 <thead>
 <tr>
@@ -211,7 +211,7 @@ not what a reader should do about it. Its shape is versioned, in
 <p><strong>The roster's change log</strong> has one entry for each change to a body: a PMC established, ended or renamed, a member
 or a committer added or removed, a chair or an office changed. Each entry names the body, the change, the uid, where
 the change came from and who made it.</p>
-<h2 id="topics-of-others-that-the-services-read">Topics of others that the services read<a class="headerlink" href="#topics-of-others-that-the-services-read" title="Permalink">&para;</a></h2>
+<h2>Topics of others that the services read</h2>
 <table class="table">
 <thead>
 <tr>
@@ -231,13 +231,13 @@ the change came from and who made it.</p>
 <td>Infra's LDAP</td>
 <td>BAT core and the directory</td>
 </tr></tbody></table>
-<h2 id="the-envelope">The envelope<a class="headerlink" href="#the-envelope" title="Permalink">&para;</a></h2>
+<h2>The envelope</h2>
 <p>An event that carries its data, rather than only a notice, has one envelope, whoever sends it: <code>id</code>, <code>source</code>,
 <code>type</code> (<code>org.apache.&lt;source&gt;.&lt;event&gt;</code>), <code>time</code>, <code>subject</code> and <code>dataschema</code>, with the data beside them. The names
 are the ones <a href="https://cloudevents.io">CloudEvents</a> uses, so an event becomes a CloudEvent when <code>specversion</code> is
 added. The envelope and the first schemas are in
 <a href="https://github.com/apache/tooling-agenda/tree/main/schema/events"><code>schema/events/</code></a> of tooling-agenda.</p>
-<h2 id="planned">Planned<a class="headerlink" href="#planned" title="Permalink">&para;</a></h2>
+<h2>Planned</h2>
 <p>None of these is sent yet.</p>
 <table class="table">
 <thead>
