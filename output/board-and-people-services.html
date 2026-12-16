@@ -1,0 +1,320 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board and people services - ASF Tooling Website</title>
+<link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
+<link href="/css/bootstrap.min.css" rel="stylesheet">
+<link href="/css/fontawesome.all.min.css" rel="stylesheet">
+<link href="/css/headerlink.css" rel="stylesheet">
+<link href="/css/app.css" rel="stylesheet">
+<link href="/highlight/github.min.css" rel="stylesheet">
+<script src="/highlight/highlight.min.js"></script>
+<script src="/js/mermaid.min.js"></script>
+<!-- pagefind search -->
+<link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+      new PagefindUI({ element: "#pagefind-search" });
+  });
+  var pageTitle = '';
+  if(pageTitle === '404'){
+      window.addEventListener('DOMContentLoaded', (event) => {
+          new PagefindUI({ element: "#page-404-search" });
+      });
+  }
+</script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "default"
+  });
+</script>
+<!-- pagefind search box styling -->
+<style>
+  body {
+      padding-top: 68px;
+  }
+  .search-form {
+      right: 0;
+      left: initial !important;
+      min-width: 25vw;
+      max-width: 90vw;
+      max-height: calc(95vh - 100px);
+      overflow: auto;
+      margin-top: 5px;
+  }
+  .mermaid {
+      margin: 1.2em 0;
+      padding: 1em;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+  }
+</style>  </head>
+  <body class="d-flex flex-column h-100">
+<!-- nav bar -->
+<nav class="navbar navbar-expand-md navbar-light bg-info-light fixed-top" aria-label="Tooling Initiative Navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="https://apache.org/img/asf_logo.png" alt="The Apache Software Foundation" style="height: 42px; margin-left: 6px;">
+      <span style="font-weight: bold; position: relative; top: 5px; margin-left: 10px;">Tooling Initiative</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarADP" aria-controls="navbarADP" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarADP" style="position: relative; top: 4px; margin-left: 16px;">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+          <ul class="dropdown-menu">
+            <!--<li><a class="dropdown-item" href="/blog/">Tooling Blog</a></li>-->
+            <li><a class="dropdown-item" href="/team.html">About the team</a></li>
+            <li><a class="dropdown-item" href="/volunteer.html">Volunteer with Tooling</a></li>
+            <!--<li><a class="dropdown-item" href="/job-posting.html">Job Posting</a></li>-->
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/trusted-releases.html">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="/policies.html">Policies</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Reports</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/atr-2026.html">Tooling Initiative in 2026</a></li>
+            <li><a class="dropdown-item" href="/noisy-secrets.html">Noisy Secrets</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/atr-design-doc.html">Trusted Releases Design Doc</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://releases.apache.org/">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="https://release-catalog.apache.org/">Release Catalog</a></li>
+            <li><a class="dropdown-item" href="https://agenda.apache.org">Board Agenda Tool</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Docs</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://releases.apache.org/docs/">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="https://releases.apache.org/api/docs">ATR Open API</a></li>
+            <li><a class="dropdown-item" href="https://apache.github.io/tooling-atr-maven-plugin/">ATR Maven Plugin</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Source</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-docs/">Documentation Website</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-trusted-releases">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-releases-client">Trusted Releases Client</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-actions">Trusted Releases Actions</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-atr-maven-plugin">ATR Maven Plugin</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-agenda">Agenda Tool</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-secretary-records">Secretary's Workbench</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-roster">Roster Tool</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-directory">Directory Service</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle hidden-xs" data-bs-toggle="dropdown"><span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span> Search</a>
+          <ul class="search-form dropdown-menu">
+            <li>
+              <div id="pagefind-search" class="input-group" style="width: 100%; padding: 0 5px;"></div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            About The ASF
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="https://www.apache.org/">Foundation</a></li>
+            <li><a class="dropdown-item" href="https://events.apache.org/">Events</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/licenses/">License</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/security/">Security</a></li>
+            <li><a class="dropdown-item" href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy Policy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>    <main class="flex-shrink-0">
+      <div>
+<!-- page contents -->
+<div id="contents">
+    <div class="bg-white p-5 rounded">
+        <div class="col-sm-12 mx-auto">
+          <h1>
+            Board and people services
+          </h1>
+          <h1 id="board-and-people-services">Board and people services<a class="headerlink" href="#board-and-people-services" title="Permalink">&para;</a></h1>
+<p>The Board Agenda Tool (BAT) began as one application that replaced part of
+<a href="https://whimsy.apache.org/">Whimsy</a>. It is being split into services, and with them the rest of Whimsy's
+board, roster, directory and secretary tools are being replaced. The plan, the decisions and what each Whimsy
+feature becomes are in <a href="https://github.com/apache/tooling-migration">apache/tooling-migration</a>.</p>
+<p>This page says what each service does and how they fit together. Each service has a page of its own, with its
+contract: what it owns, what it answers, the events it sends and reads, and where it runs. The detail of how each
+one works stays in its repository's <code>docs/</code>, which each page links to.</p>
+<h2 id="the-services">The services<a class="headerlink" href="#the-services" title="Permalink">&para;</a></h2>
+<table class="table">
+<thead>
+<tr>
+<th>Service</th>
+<th>What it does</th>
+<th>Owns</th>
+<th>Repository</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/agenda-tool.html">BAT core</a></td>
+<td>Board agendas, meetings and minutes; the Secretary's work after a meeting; the board records feed</td>
+<td>agendas, minutes, the board's decisions and appointments</td>
+<td><a href="https://github.com/apache/tooling-agenda">tooling-agenda</a></td>
+</tr>
+<tr>
+<td><a href="/roster.html">Roster</a></td>
+<td>Who is on which body: PMCs, committers, officers, the board</td>
+<td>the roster record, committee-info.txt</td>
+<td><a href="https://github.com/apache/tooling-roster">tooling-roster</a></td>
+</tr>
+<tr>
+<td><a href="/directory-service.html">Directory</a></td>
+<td>Carries the roster into LDAP, and says who a uid is</td>
+<td>the LDAP groups it writes, the audit log of LDAP</td>
+<td><a href="https://github.com/apache/tooling-directory">tooling-directory</a></td>
+</tr>
+<tr>
+<td><a href="/secretary-records.html">Secretary records</a></td>
+<td>The Secretary's records: ICLAs, and later CCLAs, grants and members</td>
+<td>the online ICLA form and its submissions; later iclas.txt and the other records</td>
+<td><a href="https://github.com/apache/tooling-secretary-records">tooling-secretary-records</a></td>
+</tr></tbody></table>
+<p>Each piece of data has one owner. Another service reads it from the owner, over HTTP or through an event, and
+does not keep a copy that it writes. Infra keeps accounts, credentials, LDAP itself, id.apache.org, the mail
+server and pubsub.apache.org.</p>
+<h2 id="how-they-talk">How they talk<a class="headerlink" href="#how-they-talk" title="Permalink">&para;</a></h2>
+<pre><code class="language-mermaid">flowchart LR
+  bat["BAT core"]
+  roster["Roster"]
+  dir["Directory"]
+  sec["Secretary records"]
+  ldap[("LDAP")]
+  svn[("svn")]
+
+  bat -- "board records feed" --&gt; roster
+  roster -- "change log" --&gt; dir
+  dir -- "writes groups" --&gt; ldap
+  sec -- "public names" --&gt; dir
+  bat -- "asks: bodies, people" --&gt; roster
+  bat -- "asks: accounts, groups" --&gt; dir
+  roster -- "asks: accounts" --&gt; dir
+  sec -- "asks: projects" --&gt; roster
+  bat -- "agendas, minutes" --&gt; svn
+  roster -- "committee-info" --&gt; svn
+</code></pre>
+<ul>
+<li><strong>Events.</strong> A service that produces a log publishes a short notice on a topic of pubsub.apache.org: BAT core on
+<code>board-records</code>, the roster on <code>roster</code>. A notice only says that the log moved. The reader then asks the
+producer's replay route for what is new since its own cursor, so a lost notice costs a delay and nothing else.
+Each reader also catches up on a timer. The envelope of an event is the one of
+<a href="https://github.com/apache/tooling-agenda/pull/1029">tooling-agenda#1029</a>.</li>
+<li><strong>Calls.</strong> One service asks another over HTTPS. For each call the caller signs a short-lived JWT with a key pair
+of its own, and the service that is called checks it against the keys the caller publishes at
+<code>/.well-known/jwks.json</code>. Each route names the services that may call it. A caller with no keys of its own,
+such as reporter.apache.org, gets a token instead. This is decision D-2 in tooling-migration.</li>
+<li><strong>Shared code.</strong> The services share their authorization code in the
+<a href="https://github.com/apache/tooling-authz"><code>asfauthz</code></a> package: the roles, the service tokens and their Quart
+integration. They share their developer files - agent rules, scripts and CI helpers - through
+<a href="https://github.com/apache/tooling-devkit">tooling-devkit</a>.</li>
+</ul>
+<h2 id="where-they-run">Where they run<a class="headerlink" href="#where-they-run" title="Permalink">&para;</a></h2>
+<p>All services run on one node in each environment (decision D-16): the production node of BAT, and agenda-dev.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Service</th>
+<th>Development</th>
+<th>Production</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BAT core</td>
+<td>agenda-dev.apache.org</td>
+<td>agenda.apache.org</td>
+</tr>
+<tr>
+<td>Roster</td>
+<td>roster-dev.apache.org runs the moved code. BAT on agenda-dev still uses its own copy.</td>
+<td>inside BAT; roster.apache.org is planned</td>
+</tr>
+<tr>
+<td>Directory</td>
+<td>dirsvc-dev.apache.org, which BAT on agenda-dev asks</td>
+<td>inside BAT; dirsvc.apache.org is planned</td>
+</tr>
+<tr>
+<td>Secretary records</td>
+<td>secretary-dev.apache.org</td>
+<td>not yet; secretary.apache.org is planned</td>
+</tr></tbody></table>
+<p>Inside BAT means that BAT runs the service's code in its own process, as it did before the split. A service moves
+out when BAT is configured with its url.</p>
+<p>The development deployments use test data only. They have their own svn and pubsub servers, and read the
+Foundation's LDAP without writing to it.</p>
+
+        </div>
+    </div>
+</div>    <!-- footer -->
+    <div class="row">
+      <div class="large-12 medium-12 columns">
+        <p style="font-style: italic; font-size: 0.8rem; text-align: center;">
+          Copyright 2026, <a href="https://www.apache.org/">The Apache Software Foundation</a>, Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
+          Apache&reg; and the Apache logo are trademarks or registered trademarks of The Apache Software Foundation.
+        </p>
+      </div>
+    </div>      </div>
+    </main>
+    <script src="/js/bootstrap.bundle.min.js" integrity="sha384-TYMA+uAx4f43rilxPIhmlqA+Vi+xbyMe+YVR3BcL15NyHLqd+7WYNtyBPdayiOPx"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = str;
+        return txt.value;
+      }
+      document.querySelectorAll("pre > code.language-mermaid").forEach((code, i) => {
+        let decoded = decodeHtmlEntities(code.innerHTML);
+        // Normalize whitespace
+        decoded = decoded.replace(/\t/g, "    ");
+        decoded = decoded.replace(/^\s*\n/, "").replace(/\n\s*$/, "");
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = decoded;
+        code.parentElement.replaceWith(div);
+        console.log(`=== Mermaid block ${i} ===`);
+        console.log(decoded);
+      });
+      // Mermaid v10+ runs asynchronously
+      mermaid.run({ querySelector: ".mermaid" })
+        .catch(err => {
+          console.error("Mermaid rendering failed:", err);
+        });
+      });
+    </script>
+    <script>hljs.highlightAll();</script>  </body>
+</html>

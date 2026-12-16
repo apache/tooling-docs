@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Board Agenda Tool - ASF Tooling Initiative</title>
+    <title>Board Agenda Tool - ASF Tooling Website</title>
 <link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/fontawesome.all.min.css" rel="stylesheet">
@@ -160,11 +160,91 @@
           <h1>
             Board Agenda Tool
           </h1>
-          <h1>Board Agenda Tool</h1>
-<p>The secondary project is the Board Agenda Tool. This has been delivered as <a href="https://agenda.apache.org">https://agenda.apache.org</a></p>
-<p>Repository</p>
+          <h1 id="board-agenda-tool">Board Agenda Tool<a class="headerlink" href="#board-agenda-tool" title="Permalink">&para;</a></h1>
+<p>The Board Agenda Tool (BAT) prepares the board's agendas, runs its meetings, keeps the minutes, and carries out
+what the board decided. It runs at <a href="https://agenda.apache.org">https://agenda.apache.org</a>. It is one of the
+<a href="/board-and-people-services.html">board and people services</a>, and this page is about BAT core: the part that stays
+BAT once the roster and the directory run apart.</p>
 <ul>
-<li><a href="https://github.com/apache/tooling-agenda">https://github.com/apache/tooling-agenda</a></li>
+<li>Repository: <a href="https://github.com/apache/tooling-agenda">https://github.com/apache/tooling-agenda</a></li>
+<li>Development: <a href="https://agenda-dev.apache.org">https://agenda-dev.apache.org</a>, on test data</li>
+</ul>
+<h2 id="what-it-owns">What it owns<a class="headerlink" href="#what-it-owns" title="Permalink">&para;</a></h2>
+<ul>
+<li><strong>Agendas and minutes</strong>, in svn: each meeting's <code>board_agenda_*.txt</code>, the minutes <code>board_minutes_*.txt</code>, and
+<code>calendar.txt</code>. When the Secretary publishes minutes, BAT also writes the minutes pages of the website.</li>
+<li><strong>The board's decisions and appointments</strong>: one record for each meeting, written when the Secretary applies
+the meeting's decisions. This is the board records feed.</li>
+<li><strong>Its own database</strong>: the comments, flags and notes on an agenda, the minutes in progress, the Secretary's
+actions after a meeting, reminders, and the reporting schedule.</li>
+<li><strong>Section 2 of committee-info.txt</strong> ("Next month"): BAT reads and writes it in the file today, and keeps it in
+its own tables once it leaves the file.</li>
+</ul>
+<h2 id="its-pages">Its pages<a class="headerlink" href="#its-pages" title="Permalink">&para;</a></h2>
+<p>The agenda of each meeting and its draft, the meetings and their minutes, the calendar, the reporting schedules
+and reports, the Secretary's page of actions after a meeting, and admin pages for the data, performance, the log
+and the server's status. BAT also shows the committees, offices, users and the directory, from the roster and the
+directory.</p>
+<h2 id="its-api">Its API<a class="headerlink" href="#its-api" title="Permalink">&para;</a></h2>
+<table class="table">
+<thead>
+<tr>
+<th>Route</th>
+<th>For</th>
+<th>Who may call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/board-records/publications</code>, <code>/api/board-records/&lt;meeting&gt;</code></td>
+<td>the board records feed: the publications since a cursor, and one meeting's record</td>
+<td>the roster and BAT core</td>
+</tr>
+<tr>
+<td><code>/api/board-records/decisions</code>, <code>/api/board-records/appointments</code></td>
+<td>the board's decisions and appointments</td>
+<td>the Secretary and the directors; the roster and BAT core</td>
+</tr>
+<tr>
+<td><code>/integration/reporter/...</code></td>
+<td>reporter.apache.org posts reports and reads the calendar, the agendas and earlier comments</td>
+<td>reporter.apache.org, through the proxy in front of BAT</td>
+</tr>
+<tr>
+<td><code>/.well-known/jwks.json</code></td>
+<td>BAT core's public keys, to check its JWTs</td>
+<td>anyone</td>
+</tr></tbody></table>
+<p><code>/integration</code> checks no credential of its own today: the proxy in front of it authenticates each request. A
+system token for reporter.apache.org replaces that before a service runs outside BAT in production
+(<a href="https://github.com/apache/tooling-agenda/issues/1266">tooling-agenda#1266</a>).</p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permalink">&para;</a></h2>
+<ul>
+<li><strong>Sends</strong> a notice on the <code>board-records</code> topic for each publication of the feed, once BAT is configured with
+pubsub.apache.org's publish url. Until then the readers inside BAT are woken in process.</li>
+<li><strong>Reads</strong> <code>commit/svn</code> for changes to the files it reads, and <code>ldap</code>.</li>
+</ul>
+<h2 id="the-services-it-asks">The services it asks<a class="headerlink" href="#the-services-it-asks" title="Permalink">&para;</a></h2>
+<p>BAT asks the roster, the directory and secretary records through a client for each. A client asks the service
+over HTTP when BAT is configured with the service's url (<code>roster.url</code>, <code>directory.url</code>,
+<code>secretary_records.url</code>), and runs the service's code in BAT's own process when it is not. In production, the
+roster and the directory still run inside BAT.</p>
+<h2 id="roles">Roles<a class="headerlink" href="#roles" title="Permalink">&para;</a></h2>
+<p>BAT checks the roles of the shared <code>asfauthz</code> vocabulary: member, PMC member and chair, officer, director, board
+chair, President, Secretary and admin. It reads who holds each from the roster.</p>
+<h2 id="more">More<a class="headerlink" href="#more" title="Permalink">&para;</a></h2>
+<p>The repository's <a href="https://github.com/apache/tooling-agenda/tree/main/docs"><code>docs/</code></a> has the detail, among them:</p>
+<ul>
+<li><a href="https://github.com/apache/tooling-agenda/blob/main/docs/board-records-feed.md">board-records-feed.md</a>: the
+board records feed</li>
+<li><a href="https://github.com/apache/tooling-agenda/blob/main/docs/service-identity.md">service-identity.md</a>: the
+services' JWTs and who may call each route</li>
+<li><a href="https://github.com/apache/tooling-agenda/blob/main/docs/integration-authentication.md">integration-authentication.md</a>:
+how <code>/integration</code> is authenticated</li>
+<li><a href="https://github.com/apache/tooling-agenda/blob/main/docs/minutes-pages.md">minutes-pages.md</a>: how the minutes
+are published</li>
+<li><a href="https://github.com/apache/tooling-agenda/blob/main/docs/people-records.md">people-records.md</a>: which service
+owns which records of people</li>
 </ul>
 
         </div>

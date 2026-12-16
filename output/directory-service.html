@@ -1,0 +1,315 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directory service - ASF Tooling Website</title>
+<link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
+<link href="/css/bootstrap.min.css" rel="stylesheet">
+<link href="/css/fontawesome.all.min.css" rel="stylesheet">
+<link href="/css/headerlink.css" rel="stylesheet">
+<link href="/css/app.css" rel="stylesheet">
+<link href="/highlight/github.min.css" rel="stylesheet">
+<script src="/highlight/highlight.min.js"></script>
+<script src="/js/mermaid.min.js"></script>
+<!-- pagefind search -->
+<link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="/_pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+      new PagefindUI({ element: "#pagefind-search" });
+  });
+  var pageTitle = '';
+  if(pageTitle === '404'){
+      window.addEventListener('DOMContentLoaded', (event) => {
+          new PagefindUI({ element: "#page-404-search" });
+      });
+  }
+</script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "default"
+  });
+</script>
+<!-- pagefind search box styling -->
+<style>
+  body {
+      padding-top: 68px;
+  }
+  .search-form {
+      right: 0;
+      left: initial !important;
+      min-width: 25vw;
+      max-width: 90vw;
+      max-height: calc(95vh - 100px);
+      overflow: auto;
+      margin-top: 5px;
+  }
+  .mermaid {
+      margin: 1.2em 0;
+      padding: 1em;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+  }
+</style>  </head>
+  <body class="d-flex flex-column h-100">
+<!-- nav bar -->
+<nav class="navbar navbar-expand-md navbar-light bg-info-light fixed-top" aria-label="Tooling Initiative Navigation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="https://apache.org/img/asf_logo.png" alt="The Apache Software Foundation" style="height: 42px; margin-left: 6px;">
+      <span style="font-weight: bold; position: relative; top: 5px; margin-left: 10px;">Tooling Initiative</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarADP" aria-controls="navbarADP" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarADP" style="position: relative; top: 4px; margin-left: 16px;">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+          <ul class="dropdown-menu">
+            <!--<li><a class="dropdown-item" href="/blog/">Tooling Blog</a></li>-->
+            <li><a class="dropdown-item" href="/team.html">About the team</a></li>
+            <li><a class="dropdown-item" href="/volunteer.html">Volunteer with Tooling</a></li>
+            <!--<li><a class="dropdown-item" href="/job-posting.html">Job Posting</a></li>-->
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/trusted-releases.html">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="/policies.html">Policies</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Reports</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/atr-2026.html">Tooling Initiative in 2026</a></li>
+            <li><a class="dropdown-item" href="/noisy-secrets.html">Noisy Secrets</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/atr-design-doc.html">Trusted Releases Design Doc</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Tools</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://releases.apache.org/">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="https://release-catalog.apache.org/">Release Catalog</a></li>
+            <li><a class="dropdown-item" href="https://agenda.apache.org">Board Agenda Tool</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Docs</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://releases.apache.org/docs/">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="https://releases.apache.org/api/docs">ATR Open API</a></li>
+            <li><a class="dropdown-item" href="https://apache.github.io/tooling-atr-maven-plugin/">ATR Maven Plugin</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Source</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-docs/">Documentation Website</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-trusted-releases">Trusted Releases</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-releases-client">Trusted Releases Client</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-actions">Trusted Releases Actions</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-atr-maven-plugin">ATR Maven Plugin</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-agenda">Agenda Tool</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-secretary-records">Secretary's Workbench</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-roster">Roster Tool</a></li>
+            <li><a class="dropdown-item" href="https://github.com/apache/tooling-directory">Directory Service</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link dropdown-toggle hidden-xs" data-bs-toggle="dropdown"><span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span> Search</a>
+          <ul class="search-form dropdown-menu">
+            <li>
+              <div id="pagefind-search" class="input-group" style="width: 100%; padding: 0 5px;"></div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            About The ASF
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="https://www.apache.org/">Foundation</a></li>
+            <li><a class="dropdown-item" href="https://events.apache.org/">Events</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/licenses/">License</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="https://www.apache.org/security/">Security</a></li>
+            <li><a class="dropdown-item" href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy Policy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>    <main class="flex-shrink-0">
+      <div>
+<!-- page contents -->
+<div id="contents">
+    <div class="bg-white p-5 rounded">
+        <div class="col-sm-12 mx-auto">
+          <h1>
+            Directory service
+          </h1>
+          <h1 id="directory-service">Directory service<a class="headerlink" href="#directory-service" title="Permalink">&para;</a></h1>
+<p>The directory carries the roster into LDAP, keeps an audit log of every change to the groups it writes, and says
+who a uid is. It is one of the <a href="/board-and-people-services.html">board and people services</a>. It is not the
+Apache Directory project.</p>
+<ul>
+<li>Repository: <a href="https://github.com/apache/tooling-directory">https://github.com/apache/tooling-directory</a></li>
+<li>Development: <a href="https://dirsvc-dev.apache.org">https://dirsvc-dev.apache.org</a>, which BAT on agenda-dev asks. It reads the Foundation's LDAP and,
+on a development instance, writes nothing to it.</li>
+<li>Production: the directory runs inside BAT at agenda.apache.org. dirsvc.apache.org is planned.</li>
+</ul>
+<p>LDAP itself, accounts and credentials stay with Infra. LDAP is a projection: the roster decides who is in a
+group, and the directory writes it there.</p>
+<h2 id="what-it-owns">What it owns<a class="headerlink" href="#what-it-owns" title="Permalink">&para;</a></h2>
+<ul>
+<li><strong>The LDAP groups it writes</strong>: each PMC's project group, <code>cn=pmc-chairs</code> and <code>cn=board</code>. It carries each change
+of the roster into them, in the order the roster made them.</li>
+<li><strong>The audit log of LDAP</strong>: every change to these groups, by the directory or by anybody else. A change made round
+the roster is marked unexpected, and the Secretary settles it: undone, or kept.</li>
+<li><strong>Corrected creation dates</strong> for the accounts that LDAP dates 2009-05-19.</li>
+<li><strong>Its own database</strong> for its place in the roster's change log, the audit log and the comparison with Whimsy.</li>
+</ul>
+<h2 id="what-it-does-besides">What it does besides<a class="headerlink" href="#what-it-does-besides" title="Permalink">&para;</a></h2>
+<ul>
+<li><strong>The daily comparison</strong> of the groups with the roster, and <strong>checks within LDAP</strong>, such as banned accounts
+that are still in a group. It reports these, and changes nothing.</li>
+<li><strong>The public files</strong>: the five <code>public_ldap_*.json</code> files Whimsy publishes, in the same shapes. Anybody may
+read them. Before they replace Whimsy's, each file is compared with Whimsy's copy for two weeks.</li>
+<li><strong>A committer search and a page for each person.</strong></li>
+</ul>
+<h2 id="its-api">Its API<a class="headerlink" href="#its-api" title="Permalink">&para;</a></h2>
+<table class="table">
+<thead>
+<tr>
+<th>Route</th>
+<th>For</th>
+<th>Who may call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/directory/people</code></td>
+<td>every account: uid, name and addresses</td>
+<td>the Secretary and admins; BAT core and the roster</td>
+</tr>
+<tr>
+<td><code>/api/directory/people/&lt;uid&gt;</code></td>
+<td>one account</td>
+<td>anyone signed in; BAT core and the roster</td>
+</tr>
+<tr>
+<td><code>/api/directory/search</code>, <code>/people/&lt;uid&gt;/groups</code></td>
+<td>the committer search, and the groups of an account</td>
+<td>anyone signed in</td>
+</tr>
+<tr>
+<td><code>/api/directory/projects/&lt;cn&gt;/members</code></td>
+<td>the members of a project group</td>
+<td>the Secretary and admins; BAT core</td>
+</tr>
+<tr>
+<td><code>/api/directory/groups/&lt;cn&gt;/members</code></td>
+<td>the members of a service group</td>
+<td>BAT core and the roster only</td>
+</tr>
+<tr>
+<td><code>/api/directory/accounts-created</code></td>
+<td>the accounts LDAP made in a period</td>
+<td>the Secretary and admins; BAT core</td>
+</tr>
+<tr>
+<td><code>/api/directory/audit</code>, <code>/audit/&lt;id&gt;/undo</code>, <code>/audit/&lt;id&gt;/keep</code></td>
+<td>the audit log, and settling a change</td>
+<td>the Secretary and admins</td>
+</tr>
+<tr>
+<td><code>/api/directory/comparison</code>, <code>/consistency</code></td>
+<td>the daily comparison, and the checks within LDAP</td>
+<td>the Secretary and admins</td>
+</tr>
+<tr>
+<td><code>/api/directory/status</code></td>
+<td>where it is in the roster's change log, and its last comparison</td>
+<td>admins; BAT core</td>
+</tr>
+<tr>
+<td><code>/public/public_ldap_*.json</code></td>
+<td>the public files</td>
+<td>anyone</td>
+</tr>
+<tr>
+<td><code>/.well-known/jwks.json</code></td>
+<td>the directory's public keys</td>
+<td>anyone</td>
+</tr></tbody></table>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permalink">&para;</a></h2>
+<ul>
+<li><strong>Reads</strong> the <code>roster</code> topic, and then the roster's change log from its cursor. It also catches up every hour.</li>
+<li><strong>Reads</strong> the <code>ldap</code> topic, to keep its knowledge of the accounts current and to log changes to its groups.</li>
+<li>A "person changed" event for the other services is planned
+(<a href="https://github.com/apache/tooling-directory/issues/69">tooling-directory#69</a>).</li>
+</ul>
+<h2 id="the-services-it-asks">The services it asks<a class="headerlink" href="#the-services-it-asks" title="Permalink">&para;</a></h2>
+<p>The roster for its change log, record, bodies and podlings; BAT core; and secretary records for the public names
+of the people file.</p>
+<h2 id="roles">Roles<a class="headerlink" href="#roles" title="Permalink">&para;</a></h2>
+<p>Admin is a member of <code>cn=infrastructure-root</code> or <code>cn=tooling</code>. Secretary is whoever holds the Secretary's or the
+Assistant Secretary's office among the roster's current bodies.</p>
+<h2 id="more">More<a class="headerlink" href="#more" title="Permalink">&para;</a></h2>
+<p><a href="https://github.com/apache/tooling-directory/blob/main/docs/directory.md">docs/directory.md</a> describes each of
+these in detail, and what is not yet as it should be. What the directory still needs is tracked in
+<a href="https://github.com/apache/tooling-directory/issues/61">tooling-directory#61</a>.</p>
+
+        </div>
+    </div>
+</div>    <!-- footer -->
+    <div class="row">
+      <div class="large-12 medium-12 columns">
+        <p style="font-style: italic; font-size: 0.8rem; text-align: center;">
+          Copyright 2026, <a href="https://www.apache.org/">The Apache Software Foundation</a>, Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.<br>
+          Apache&reg; and the Apache logo are trademarks or registered trademarks of The Apache Software Foundation.
+        </p>
+      </div>
+    </div>      </div>
+    </main>
+    <script src="/js/bootstrap.bundle.min.js" integrity="sha384-TYMA+uAx4f43rilxPIhmlqA+Vi+xbyMe+YVR3BcL15NyHLqd+7WYNtyBPdayiOPx"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = str;
+        return txt.value;
+      }
+      document.querySelectorAll("pre > code.language-mermaid").forEach((code, i) => {
+        let decoded = decodeHtmlEntities(code.innerHTML);
+        // Normalize whitespace
+        decoded = decoded.replace(/\t/g, "    ");
+        decoded = decoded.replace(/^\s*\n/, "").replace(/\n\s*$/, "");
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = decoded;
+        code.parentElement.replaceWith(div);
+        console.log(`=== Mermaid block ${i} ===`);
+        console.log(decoded);
+      });
+      // Mermaid v10+ runs asynchronously
+      mermaid.run({ querySelector: ".mermaid" })
+        .catch(err => {
+          console.error("Mermaid rendering failed:", err);
+        });
+      });
+    </script>
+    <script>hljs.highlightAll();</script>  </body>
+</html>
