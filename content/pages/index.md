@@ -46,6 +46,12 @@ Here are the source code repositories. Please view the README.md files for instr
 4. Maven plugin: https://github.com/apache/tooling-atr-maven-plugin
 5. Example Workflows: https://github.com/apache/tooling-asf-example
 
+### Board and people services
+
+The [Board Agenda Tool](/agenda-tool.html) and the services split from it - the [roster](/roster.html), the
+[directory](/directory-service.html) and [secretary records](/secretary-records.html) - replace Whimsy's board,
+roster, directory and secretary tools. [How they fit together](/board-and-people-services.html).
+
 ### Security Issues
 
 To report a vulnerability you have discovered please follow the [ASF vulnerability reporting process](https://apache.org/security/#reporting-a-vulnerability).
