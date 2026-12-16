@@ -231,15 +231,17 @@ server and pubsub.apache.org.</p>
 <code>board-records</code>, the roster on <code>roster</code>. A notice only says that the log moved. The reader then asks the
 producer's replay route for what is new since its own cursor, so a lost notice costs a delay and nothing else.
 Each reader also catches up on a timer. The envelope of an event is the one of
-<a href="https://github.com/apache/tooling-agenda/pull/1029">tooling-agenda#1029</a>.</li>
+<a href="https://github.com/apache/tooling-agenda/pull/1029">tooling-agenda#1029</a>. More: <a href="/service-events.html">events between the
+services</a>.</li>
 <li><strong>Calls.</strong> One service asks another over HTTPS. For each call the caller signs a short-lived JWT with a key pair
 of its own, and the service that is called checks it against the keys the caller publishes at
 <code>/.well-known/jwks.json</code>. Each route names the services that may call it. A caller with no keys of its own,
-such as reporter.apache.org, gets a token instead. This is decision D-2 in tooling-migration.</li>
+such as reporter.apache.org, gets a token instead. This is decision D-2 in tooling-migration. More: <a href="/service-identity.html">how the
+services trust each other</a>.</li>
 <li><strong>Shared code.</strong> The services share their authorization code in the
 <a href="https://github.com/apache/tooling-authz"><code>asfauthz</code></a> package: the roles, the service tokens and their Quart
 integration. They share their developer files - agent rules, scripts and CI helpers - through
-<a href="https://github.com/apache/tooling-devkit">tooling-devkit</a>.</li>
+<a href="https://github.com/apache/tooling-devkit">tooling-devkit</a>. More: <a href="/service-shared-code.html">code the services share</a>.</li>
 </ul>
 <h2 id="where-they-run">Where they run<a class="headerlink" href="#where-they-run" title="Permalink">&para;</a></h2>
 <p>All services run on one node in each environment (decision D-16): the production node of BAT, and agenda-dev.</p>
