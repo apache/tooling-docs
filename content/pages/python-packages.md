@@ -1,7 +1,6 @@
 Title: Python packages
 license: https://www.apache.org/licenses/LICENSE-2.0
 
-
 Package | Description | Repository
 --- | --- | ---
 apache-trusted-releases | ATR python client | [tooling-releases-client](https://github.com/apache/tooling-releases-client/)
