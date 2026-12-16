@@ -52,15 +52,17 @@ flowchart LR
   `board-records`, the roster on `roster`. A notice only says that the log moved. The reader then asks the
   producer's replay route for what is new since its own cursor, so a lost notice costs a delay and nothing else.
   Each reader also catches up on a timer. The envelope of an event is the one of
-  [tooling-agenda#1029](https://github.com/apache/tooling-agenda/pull/1029).
+  [tooling-agenda#1029](https://github.com/apache/tooling-agenda/pull/1029). More: [events between the
+  services](/service-events.html).
 - **Calls.** One service asks another over HTTPS. For each call the caller signs a short-lived JWT with a key pair
   of its own, and the service that is called checks it against the keys the caller publishes at
   `/.well-known/jwks.json`. Each route names the services that may call it. A caller with no keys of its own,
-  such as reporter.apache.org, gets a token instead. This is decision D-2 in tooling-migration.
+  such as reporter.apache.org, gets a token instead. This is decision D-2 in tooling-migration. More: [how the
+  services trust each other](/service-identity.html).
 - **Shared code.** The services share their authorization code in the
   [`asfauthz`](https://github.com/apache/tooling-authz) package: the roles, the service tokens and their Quart
   integration. They share their developer files - agent rules, scripts and CI helpers - through
-  [tooling-devkit](https://github.com/apache/tooling-devkit).
+  [tooling-devkit](https://github.com/apache/tooling-devkit). More: [code the services share](/service-shared-code.html).
 
 ## Where they run
 
