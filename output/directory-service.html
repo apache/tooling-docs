@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Directory service - ASF Tooling Initiative</title>
+    <title>Directory service - ASF Tooling Website</title>
 <link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/fontawesome.all.min.css" rel="stylesheet">
@@ -160,7 +160,7 @@
           <h1>
             Directory service
           </h1>
-          <h1>Directory service</h1>
+          <h1 id="directory-service">Directory service<a class="headerlink" href="#directory-service" title="Permalink">&para;</a></h1>
 <p>The directory carries the roster into LDAP, keeps an audit log of every change to the groups it writes, and says
 who a uid is. It is one of the <a href="/board-and-people-services.html">board and people services</a>. It is not the
 Apache Directory project.</p>
@@ -172,7 +172,7 @@ on a development instance, writes nothing to it.</li>
 </ul>
 <p>LDAP itself, accounts and credentials stay with Infra. LDAP is a projection: the roster decides who is in a
 group, and the directory writes it there.</p>
-<h2>What it owns</h2>
+<h2 id="what-it-owns">What it owns<a class="headerlink" href="#what-it-owns" title="Permalink">&para;</a></h2>
 <ul>
 <li><strong>The LDAP groups it writes</strong>: each PMC's project group, <code>cn=pmc-chairs</code> and <code>cn=board</code>. It carries each change
 of the roster into them, in the order the roster made them.</li>
@@ -181,7 +181,7 @@ the roster is marked unexpected, and the Secretary settles it: undone, or kept.<
 <li><strong>Corrected creation dates</strong> for the accounts that LDAP dates 2009-05-19.</li>
 <li><strong>Its own database</strong> for its place in the roster's change log, the audit log and the comparison with Whimsy.</li>
 </ul>
-<h2>What it does besides</h2>
+<h2 id="what-it-does-besides">What it does besides<a class="headerlink" href="#what-it-does-besides" title="Permalink">&para;</a></h2>
 <ul>
 <li><strong>The daily comparison</strong> of the groups with the roster, and <strong>checks within LDAP</strong>, such as banned accounts
 that are still in a group. It reports these, and changes nothing.</li>
@@ -189,7 +189,7 @@ that are still in a group. It reports these, and changes nothing.</li>
 read them. Before they replace Whimsy's, each file is compared with Whimsy's copy for two weeks.</li>
 <li><strong>A committer search and a page for each person.</strong></li>
 </ul>
-<h2>Its API</h2>
+<h2 id="its-api">Its API<a class="headerlink" href="#its-api" title="Permalink">&para;</a></h2>
 <table class="table">
 <thead>
 <tr>
@@ -254,20 +254,20 @@ read them. Before they replace Whimsy's, each file is compared with Whimsy's cop
 <td>the directory's public keys</td>
 <td>anyone</td>
 </tr></tbody></table>
-<h2>Events</h2>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permalink">&para;</a></h2>
 <ul>
 <li><strong>Reads</strong> the <code>roster</code> topic, and then the roster's change log from its cursor. It also catches up every hour.</li>
 <li><strong>Reads</strong> the <code>ldap</code> topic, to keep its knowledge of the accounts current and to log changes to its groups.</li>
 <li>A "person changed" event for the other services is planned
 (<a href="https://github.com/apache/tooling-directory/issues/69">tooling-directory#69</a>).</li>
 </ul>
-<h2>The services it asks</h2>
+<h2 id="the-services-it-asks">The services it asks<a class="headerlink" href="#the-services-it-asks" title="Permalink">&para;</a></h2>
 <p>The roster for its change log, record, bodies and podlings; BAT core; and secretary records for the public names
 of the people file.</p>
-<h2>Roles</h2>
+<h2 id="roles">Roles<a class="headerlink" href="#roles" title="Permalink">&para;</a></h2>
 <p>Admin is a member of <code>cn=infrastructure-root</code> or <code>cn=tooling</code>. Secretary is whoever holds the Secretary's or the
 Assistant Secretary's office among the roster's current bodies.</p>
-<h2>More</h2>
+<h2 id="more">More<a class="headerlink" href="#more" title="Permalink">&para;</a></h2>
 <p><a href="https://github.com/apache/tooling-directory/blob/main/docs/directory.md">docs/directory.md</a> describes each of
 these in detail, and what is not yet as it should be. What the directory still needs is tracked in
 <a href="https://github.com/apache/tooling-directory/issues/61">tooling-directory#61</a>.</p>
