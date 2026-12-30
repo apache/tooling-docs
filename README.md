@@ -55,9 +55,20 @@ Delivered to the Chair and in use.
 - [Requirements](https://github.com/apache/tooling-agenda/blob/main/REQUIREMENTS.md)
 - https://github.com/apache/tooling-agenda
 
-## Secretary's Workbench
+### Secretary's Workbench
 
-- https://github.com/apache/tooling-secretary
+- https://github.com/apache/tooling-secretary-records
+- https://secretary.apache.org
+
+### Roster
+
+- https://github.com/apache/tooling-roster
+- https://roster.apache.org
+
+### Directory services
+
+- https://github.com/apache/tooling-directory
+- https://dirsvc.apache.org
 
 ## Links to various useful Infrastructure repositories
 
