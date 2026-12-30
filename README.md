@@ -33,9 +33,10 @@ View the [website](https://tooling.apache.org/).
 - [Release Lifecycle Phases](apache-trusted-release/lifecycle.md)
 - [Page index](apache-trusted-release)
 
-### Alpha program website
+### Websites
 
-- https://release-test.apache.org
+- https://releases.apache.org
+- https://release-catalog.apache.org
 
 ### Source code
 
