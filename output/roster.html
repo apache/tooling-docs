@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roster - ASF Tooling Website</title>
+    <title>Roster - ASF Tooling Initiative</title>
 <link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/fontawesome.all.min.css" rel="stylesheet">
@@ -160,7 +160,7 @@
           <h1>
             Roster
           </h1>
-          <h1 id="roster">Roster<a class="headerlink" href="#roster" title="Permalink">&para;</a></h1>
+          <h1>Roster</h1>
 <p>The roster says who is on which body of the Foundation: each PMC with its members, chair and committers, the
 officers, and the board. It is one of the <a href="/board-and-people-services.html">board and people services</a>.</p>
 <ul>
@@ -170,7 +170,7 @@ its own copy of the roster
 (<a href="https://github.com/apache/tooling-roster/issues/30">tooling-roster#30</a>).</li>
 <li>Production: the roster runs inside BAT at agenda.apache.org. roster.apache.org is planned.</li>
 </ul>
-<h2 id="what-it-owns">What it owns<a class="headerlink" href="#what-it-owns" title="Permalink">&para;</a></h2>
+<h2>What it owns</h2>
 <ul>
 <li><strong>The roster record</strong>, in its own database: every body, its members and its history, and the log of each
 change.</li>
@@ -182,10 +182,10 @@ Incubator keeps.</li>
 and the roster reads them back each day. Only committer changes go through the roster's own API. Once the roster
 is of record, it is the only writer of committee-info: the board's decisions reach it through the board records
 feed, and its API changes PMC members and a body's details too.</p>
-<h2 id="its-pages">Its pages<a class="headerlink" href="#its-pages" title="Permalink">&para;</a></h2>
+<h2>Its pages</h2>
 <p>A home page that lists every current body by kind, a page for each body, a page for each person, and admin pages
 for the server's status and the data.</p>
-<h2 id="its-api">Its API<a class="headerlink" href="#its-api" title="Permalink">&para;</a></h2>
+<h2>Its API</h2>
 <table class="table">
 <thead>
 <tr>
@@ -225,7 +225,7 @@ for the server's status and the data.</p>
 <td>the roster's public keys</td>
 <td>anyone</td>
 </tr></tbody></table>
-<h2 id="events">Events<a class="headerlink" href="#events" title="Permalink">&para;</a></h2>
+<h2>Events</h2>
 <ul>
 <li><strong>Sends</strong> a notice on the <code>roster</code> topic for each change it logs. A reader then asks <code>/api/roster/changes</code> for
 what is new since its cursor.</li>
@@ -234,13 +234,13 @@ its files. Without pubsub it catches up every hour.</li>
 <li><strong>Mails</strong> the PMC's private list when a committer joins or leaves, once it has a mail relay. It mails the board
 when a PMC member is added or dropped only with <code>roster.board_notices</code> on: until then Whimsy sends that notice.</li>
 </ul>
-<h2 id="the-services-it-asks">The services it asks<a class="headerlink" href="#the-services-it-asks" title="Permalink">&para;</a></h2>
+<h2>The services it asks</h2>
 <p>BAT core and the board records feed, and the directory for the accounts it knows. Each url is in its
 configuration.</p>
-<h2 id="roles">Roles<a class="headerlink" href="#roles" title="Permalink">&para;</a></h2>
+<h2>Roles</h2>
 <p>Admin is a member of the LDAP group <code>cn=infrastructure-root</code> or <code>cn=tooling</code>, as the directory answers. Secretary
 is whoever holds the Secretary's or the Assistant Secretary's office in the roster's own bodies.</p>
-<h2 id="more">More<a class="headerlink" href="#more" title="Permalink">&para;</a></h2>
+<h2>More</h2>
 <p><a href="https://github.com/apache/tooling-roster/blob/main/docs/roster.md">docs/roster.md</a> describes the record, its
 inputs, the API, the change log, the database, the switch to being of record, and how it runs.</p>
 
