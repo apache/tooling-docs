@@ -8,7 +8,7 @@ asfauthz | Support for inter-service communication | [tooling-authz](https://git
 [asfexample](https://pypi.org/project/asfexample/) | Example test package | [tooling-asf-example](https://github.com/apache/tooling-asf-example/)
 [asfpy](https://pypi.org/project/asfpy/) | ASF Infrastructure Common Library for Python functions | [infrastructure-asfpy](https://github.com/apache/infrastructure-asfpy/)
 [asfquart](https://pypi.org/project/asfquart/) | a Quart framework for the ASF | [infrastructure-asfquart](https://github.com/apache/infrastructure-asfquart/)
-[asfreleases]((https://pypi.org/project/(https://pypi.org/project/asfreleases) | ATR python client | [tooling-releases-client](https://github.com/apache/tooling-releases-client/)
+[asfreleases](https://pypi.org/project/asfreleases) | ATR python client | [tooling-releases-client](https://github.com/apache/tooling-releases-client/)
 [noisysecrets](https://pypi.org/project/noisysecrets/) | Noisy secrets | [tooling-noisy-secrets](https://github.com/apache/tooling-noisy-secrets/)
 
 ## Releasing with asfcycle
