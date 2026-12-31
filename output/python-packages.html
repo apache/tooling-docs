@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python packages - ASF Tooling Website</title>
+    <title>Python packages - ASF Tooling Initiative</title>
 <link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/fontawesome.all.min.css" rel="stylesheet">
@@ -204,7 +204,7 @@
 <td>Noisy secrets</td>
 <td><a href="https://github.com/apache/tooling-noisy-secrets/">tooling-noisy-secrets</a></td>
 </tr></tbody></table>
-<h2 id="releasing-with-asfcycle">Releasing with asfcycle<a class="headerlink" href="#releasing-with-asfcycle" title="Permalink">&para;</a></h2>
+<h2>Releasing with asfcycle</h2>
 <p><a href="https://github.com/apache/tooling-asfcycle#readme">asfcycle</a> releases ASF Python packages to PyPI through Apache Trusted Releases. In a package that uses it, the version on <code>main</code> between releases ends in <code>.dev0+dev</code>, such as <code>0.0.3.dev0+dev</code>.</p>
 <p>To release, run this on an up to date <code>main</code>. It changes the version to <code>0.0.3</code>, commits, tags the commit <code>v0.0.3</code>, and pushes.</p>
 <pre><code class="language-shell">uv run --frozen --only-group release asfcycle release
