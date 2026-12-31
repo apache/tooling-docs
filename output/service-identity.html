@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How the services trust each other - ASF Tooling Initiative</title>
+    <title>How the services trust each other - ASF Tooling Website</title>
 <link rel="shortcut icon" href="https://apache.org/favicons/favicon.ico">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/fontawesome.all.min.css" rel="stylesheet">
@@ -160,12 +160,12 @@
           <h1>
             How the services trust each other
           </h1>
-          <h1>How the services trust each other</h1>
+          <h1 id="how-the-services-trust-each-other">How the services trust each other<a class="headerlink" href="#how-the-services-trust-each-other" title="Permalink">&para;</a></h1>
 <p>When one of the <a href="/board-and-people-services.html">board and people services</a> asks another, the service that is
 called must know who is asking. Each service proves it with a key pair of its own. Nothing is handed out, copied
 between hosts or renewed by hand. This is decision D-2 in
 <a href="https://github.com/apache/tooling-migration">apache/tooling-migration</a>.</p>
-<h2>The keys</h2>
+<h2 id="the-keys">The keys<a class="headerlink" href="#the-keys" title="Permalink">&para;</a></h2>
 <ul>
 <li><strong>Each service has an Ed25519 key pair</strong>, made the first time it signs, in its own state directory.</li>
 <li><strong>It publishes its public keys</strong> at <code>/.well-known/jwks.json</code>, as a JWK Set, open to anyone. A key's id is
@@ -173,7 +173,7 @@ between hosts or renewed by hand. This is decision D-2 in
 <li><strong>A key lasts 30 days.</strong> A new one is published for two minutes before it signs, and the one it replaced is still
 published for a day, then deleted.</li>
 </ul>
-<h2>A call</h2>
+<h2 id="a-call">A call<a class="headerlink" href="#a-call" title="Permalink">&para;</a></h2>
 <ul>
 <li><strong>For each call, the caller signs a JWT</strong> for the one service it calls: the caller as issuer, the service called
 as audience, five minutes to live, a random id. It sends it as <code>Authorization: Bearer &lt;jwt&gt;</code>.</li>
@@ -186,7 +186,7 @@ so a key the caller deleted is trusted no longer.</li>
 </ul>
 <p>A JWT that proves nothing - a bad signature, another audience, expired, used already, or a caller whose keys cannot
 be read - is answered 401. A service that proves itself, but that the route does not name, is answered 403.</p>
-<h2>Which routes let a service in</h2>
+<h2 id="which-routes-let-a-service-in">Which routes let a service in<a class="headerlink" href="#which-routes-let-a-service-in" title="Permalink">&para;</a></h2>
 <p>Only a route that names the services that may call it:</p>
 <ul>
 <li><code>require_role(..., callers=(AGENDA, DIRECTORY))</code>: a person with one of the roles, or one of these services;</li>
@@ -196,12 +196,12 @@ be read - is answered 401. A service that proves itself, but that the route does
 <p>A route that names no service reads no JWT. Each service's page lists who may call its routes:
 <a href="/agenda-tool.html">BAT core</a>, <a href="/roster.html">roster</a>, <a href="/directory-service.html">directory</a>,
 <a href="/secretary-records.html">secretary records</a>.</p>
-<h2>Callers with no keys</h2>
+<h2 id="callers-with-no-keys">Callers with no keys<a class="headerlink" href="#callers-with-no-keys" title="Permalink">&para;</a></h2>
 <p>A caller that publishes no keys, such as reporter.apache.org at BAT's <code>/integration</code>, gets a system token instead,
 as <a href="/trusted-releases.html">ATR</a> mints its system tokens. That is not built yet: today the proxy in front of
 <code>/integration</code> authenticates each request
 (<a href="https://github.com/apache/tooling-agenda/issues/1266">tooling-agenda#1266</a>).</p>
-<h2>More</h2>
+<h2 id="more">More<a class="headerlink" href="#more" title="Permalink">&para;</a></h2>
 <p><a href="https://github.com/apache/tooling-agenda/blob/main/docs/service-identity.md">service-identity.md</a> in
 tooling-agenda describes the checks in full, which service a call is made as where several run in one process, and
 what is not done yet. The code is <code>asfauthz.service_identity</code>, in the <a href="/service-shared-code.html">shared code</a>.</p>
